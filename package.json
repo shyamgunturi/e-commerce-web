@@ -1,0 +1,9 @@
+{
+  "name": "volt-store",
+  "version": "2.0.0",
+  "description": "VOLT. demo laptop store: search, filters, compare, cart, promo codes, checkout. Vanilla JS, no build step.",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "npx --yes serve .", "test": "node --test tests/*.mjs" },
+  "license": "MIT"
+}

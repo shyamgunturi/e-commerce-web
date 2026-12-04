@@ -1,70 +1,88 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laptop Store</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VOLT. — a demo laptop store with search, filters, product comparison, cart, promo codes and checkout.">
+  <title>VOLT. — Laptops for builders (demo store)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Laptop Store</h1>
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#products">Laptops</a>
-                <a href="#videos">Videos</a>
-                <a href="#contact">Contact</a>
-            </nav>
+  <div class="demo-strip">Demo store built by Shyam Gunturi: browse freely, no real orders or payments are taken.</div>
+  <header class="top">
+    <a class="logo" href="#">VOLT<span>.</span></a>
+    <label class="search">
+      <span class="sr-only">Search laptops</span>
+      <input id="q" type="search" placeholder="Search “gaming”, “16 GB”, “OLED”…" autocomplete="off">
+    </label>
+    <div class="actions">
+      <button class="pill" id="wish-btn" aria-label="Show wishlist">♥ <span id="wish-count">0</span></button>
+      <button class="pill dark" id="cart-btn" aria-label="Open cart">Cart <span id="cart-count" class="count">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">New season · 12 machines · free UK delivery over £500</p>
+      <h1>Laptops built<br>for <em>builders.</em></h1>
+      <p class="hero-sub">Compare specs side by side, filter by what matters, and check out in seconds. Students: use code <b>STUDENT10</b> at checkout.</p>
+    </div>
+    <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+  </section>
+
+  <main class="shop">
+    <aside class="filters" aria-label="Filters">
+      <div class="f-head"><h2>Filter</h2><button id="reset" class="link">Reset</button></div>
+      <fieldset>
+        <legend>Category</legend>
+        <div id="cats" class="checks"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Max price <output id="price-out">£2,400</output></legend>
+        <input id="price" type="range" min="400" max="2400" step="50" value="2400">
+      </fieldset>
+      <fieldset>
+        <legend>Minimum memory</legend>
+        <div class="chips" id="ram">
+          <button data-ram="0" class="chip on">Any</button><button data-ram="16" class="chip">16 GB+</button><button data-ram="32" class="chip">32 GB+</button>
         </div>
-    </header>
-    <main>
-        <section id="home">
-            <div class="hero">
-                <h2>Discover the Latest Laptops</h2>
-                <p>Find the perfect laptop for your needs.</p>
-            </div>
-        </section>
-        <section id="products">
-            <div class="container">
-                <h2>Our Laptops</h2>
-                <div class="product-grid">
-                    <!-- Laptop products will be injected here by JavaScript -->
-                </div>
-            </div>
-        </section>
-        <section id="videos">
-            <div class="container">
-                <h2>Laptop Videos</h2>
-                <div class="video-grid">
-                    <div class="video">
-                        <h3>ThinkPad X1 Carbon Review</h3>
-                        <video controls>
-                            <iframe width="560" height="315" src="https://www.youtube.com/embed/H71IxqmCfxQ?si=Rch-IT6Wog8pKLKH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            Your browser does not support the video tag.
-                        </video>
-                        <p>In-depth review of the ThinkPad X1 Carbon's features and performance.</p>
-                    </div>
-                    <div class="video">
-                        <h3>IdeaPad 3 Overview</h3>
-                        <video controls>
-                            <source src="https://youtu.be/umk49MNprCU?si=SLU9psA8OU_W5b-4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                        <p>An overview of the IdeaPad 3, highlighting its strengths and use cases.</p>
-                    </div>
-                    <!-- Add more videos as needed -->
-                </div>
-            </div>
-        </section>
-    </main>
-    <footer id="contact">
-        <div class="container">
-            <p>Contact us at: <a href="mailto:info@laptopstore.com">info@laptopstore.com</a></p>
-            <p>&copy; 2024 Laptop Store. All rights reserved.</p>
-        </div>
-    </footer>
-    <script src="scripts.js"></script>
+      </fieldset>
+      <label class="sort">Sort by
+        <select id="sort">
+          <option value="featured">Featured</option><option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option><option value="weight">Lightest first</option>
+          <option value="battery">Longest battery</option>
+        </select>
+      </label>
+    </aside>
+
+    <section aria-live="polite">
+      <p class="results" id="results"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <div class="compare-bar" id="compare-bar" hidden>
+    <span id="compare-text"></span>
+    <button class="pill" id="compare-clear">Clear</button>
+    <button class="pill dark" id="compare-open">Compare</button>
+  </div>
+
+  <!-- Drawers & dialogs -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="cart" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head"><h2>Your cart</h2><button class="x" data-close aria-label="Close cart">✕</button></div>
+    <div id="cart-body"></div>
+  </aside>
+
+  <dialog id="modal"><div id="modal-body"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot">
+    <strong>VOLT.</strong> is a fictional brand for a portfolio project: vanilla JavaScript, no frameworks, unit-tested store logic ·
+    <a href="https://github.com/shyamgunturi/e-commerce-web" target="_blank" rel="noopener">Source on GitHub</a>
+  </footer>
+  <script type="module" src="src/app.js"></script>
 </body>
 </html>
